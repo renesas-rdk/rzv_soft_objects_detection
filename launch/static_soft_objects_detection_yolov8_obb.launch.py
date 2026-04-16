@@ -7,11 +7,18 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
-
+from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
+    
+    model_type_arg = DeclareLaunchArgument(
+        'model_type',
+        default_value='yolov8m_obb_soft_objects',
+        description='Name of the soft objects detection model folder'
+    )
+    
     # Create image publisher node for static test image
     pkg_dir = get_package_share_directory('rzv_soft_objects_detection')
     test_image_path = os.path.join(pkg_dir, 'config/test_image/test.png')
@@ -37,7 +44,7 @@ def generate_launch_description():
         executable='yolov8_soft_objects_detection',
         name='yolov8_soft_objects_detection',
         parameters=[{
-            'model_type': 'yolov8m_obb_soft_objects',
+            'model_type': LaunchConfiguration('model_type'),
             'processing_queue_size': 1,
             'confidence_threshold': 0.7,
             'iou_threshold': 0.45,
@@ -96,6 +103,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        model_type_arg,
         image_publisher_node,
         yolov8_soft_objects_detection_node,
         foxglove_bbox_publisher_node,

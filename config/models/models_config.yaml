@@ -5,3 +5,13 @@ models:
     names:
       0: egg
       1: coke
+  yolov8n_obb_soft_objects:
+    path: "models/yolov8n_obb_soft_objects"
+    names:
+      0: egg
+      1: coke
+  yolov8s_obb_soft_objects:
+    path: "models/yolov8s_obb_soft_objects"
+    names:
+      0: egg
+      1: coke
