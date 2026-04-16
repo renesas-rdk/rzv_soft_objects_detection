@@ -41,7 +41,7 @@ def generate_launch_description():
             'processing_queue_size': 1,
             'confidence_threshold': 0.7,
             'iou_threshold': 0.45,
-        }],``
+        }],
         remappings=[
             ('/image_raw', '/image_raw'),
             ('/bounding_box', '/yolov8_soft_objects_detection/bounding_box'),
@@ -54,6 +54,21 @@ def generate_launch_description():
     # Add foxglove keypoint publisher node for bounding box visualization
     foxglove_pkg_dir = get_package_share_directory('foxglove_keypoint_publisher')
     pose_config_path = os.path.join(foxglove_pkg_dir, 'config/poses/bounding_box.yaml')
+
+    # Add inference timing overlay node — displays pre/inference/post times as a Foxglove text overlay
+    inference_timing_overlay_node = Node(
+        package='foxglove_keypoint_publisher',
+        executable='inference_timing_overlay_node',
+        name='inference_timing_overlay_node',
+        remappings=[
+            # subscribe to inference timing topic
+            ('/inference_timing',
+             '/yolov8_soft_objects_detection/inference_timing'),
+            # publish overlay annotations
+            ('/inference_timing_visualization', '/inference_timing_visualization'),
+        ],
+        output='screen'
+    )
 
     foxglove_bbox_publisher_node = Node(
         package='foxglove_keypoint_publisher',
@@ -84,5 +99,6 @@ def generate_launch_description():
         image_publisher_node,
         yolov8_soft_objects_detection_node,
         foxglove_bbox_publisher_node,
+        inference_timing_overlay_node,
         foxglove_bridge_launch
     ])

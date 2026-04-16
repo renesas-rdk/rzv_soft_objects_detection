@@ -267,7 +267,7 @@ void Yolov8OBBObjectDetection::process_image(const sensor_msgs::msg::Image::Shar
 
         // Publish diagnostic timing information
         auto diagnostic_msg = rzv_model::UtilsROS::encode_inference_timing_diagnostic(
-          "YOLOv8 OBB Soft Objects Object Detection Inference Timing", result->preprocess_ms,
+          "YOLOv8 OBB Timming", result->preprocess_ms,
           result->inference_ms, result->postprocess_ms);
 
         diagnostic_timing_publisher_->publish(std::move(diagnostic_msg));
