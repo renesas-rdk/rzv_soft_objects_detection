@@ -17,7 +17,8 @@
 namespace rzv_soft_objects_detection
 {
 
-Yolov8OBBObjectDetection::Yolov8OBBObjectDetection() : Node("Yolov8OBBObjectDetection")
+Yolov8OBBObjectDetection::Yolov8OBBObjectDetection(const rclcpp::NodeOptions & options)
+: Node("Yolov8OBBObjectDetection", options)
 {
   RCLCPP_INFO(this->get_logger(), "Node object detection started!");
 
@@ -78,13 +79,13 @@ Yolov8OBBObjectDetection::Yolov8OBBObjectDetection() : Node("Yolov8OBBObjectDete
   qos_sensor_data.durability_volatile();  // Or use best_effort() for more aggressive dropping
 
   // Set subscription options with callback group
-  rclcpp::SubscriptionOptions options;
-  options.callback_group = callback_group_;
+  rclcpp::SubscriptionOptions sub_options;
+  sub_options.callback_group = callback_group_;
 
   // Create subscription
   image_subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
     "/image_raw", qos_reliable_stream,
-    std::bind(&Yolov8OBBObjectDetection::process_image, this, std::placeholders::_1), options);
+    std::bind(&Yolov8OBBObjectDetection::process_image, this, std::placeholders::_1), sub_options);
 
   // Create publisher
   bbox_publisher_ =
@@ -267,8 +268,8 @@ void Yolov8OBBObjectDetection::process_image(const sensor_msgs::msg::Image::Shar
 
         // Publish diagnostic timing information
         auto diagnostic_msg = rzv_model::UtilsROS::encode_inference_timing_diagnostic(
-          "YOLOv8 OBB Timming", result->preprocess_ms,
-          result->inference_ms, result->postprocess_ms);
+          "YOLOv8 OBB Timming", result->preprocess_ms, result->inference_ms,
+          result->postprocess_ms);
 
         diagnostic_timing_publisher_->publish(std::move(diagnostic_msg));
       }
@@ -282,6 +283,10 @@ void Yolov8OBBObjectDetection::process_image(const sensor_msgs::msg::Image::Shar
 
 }  // namespace rzv_soft_objects_detection
 
+#include <rclcpp_components/register_node_macro.hpp>
+RCLCPP_COMPONENTS_REGISTER_NODE(rzv_soft_objects_detection::Yolov8OBBObjectDetection)
+
+#ifndef RZV_COMPOSABLE_BUILD
 int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
@@ -302,3 +307,4 @@ int main(int argc, char * argv[])
   rclcpp::shutdown();
   return 0;
 }
+#endif  // RZV_COMPOSABLE_BUILD

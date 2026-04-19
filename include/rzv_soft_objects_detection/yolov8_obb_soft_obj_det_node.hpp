@@ -21,7 +21,7 @@ namespace rzv_soft_objects_detection
 class Yolov8OBBObjectDetection : public rclcpp::Node
 {
 public:
-  explicit Yolov8OBBObjectDetection();
+  explicit Yolov8OBBObjectDetection(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
   ~Yolov8OBBObjectDetection();
 
 private:
