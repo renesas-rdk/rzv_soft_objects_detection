@@ -15,6 +15,7 @@ find_package(diagnostic_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(rzv_model REQUIRED)
+find_package(rzv_yolox REQUIRED)
 find_package(rzv_yolov8 REQUIRED)
 find_package(rzv_model_utils_ros2 REQUIRED)
 find_package(rclcpp_components REQUIRED)
@@ -23,6 +24,37 @@ find_package(rclcpp_components REQUIRED)
 set(SHARED_INCLUDE_DIRS
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
+)
+
+# Create target for soft objects detection with YOLOX
+set(TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX yolox_soft_objects_detection)
+add_executable(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  src/yolox_soft_obj_det_node.cpp
+)
+
+target_include_directories(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX} PUBLIC
+  ${SHARED_INCLUDE_DIRS}
+)
+
+ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  ament_index_cpp
+  rclcpp
+  sensor_msgs
+  std_msgs
+  diagnostic_msgs
+  geometry_msgs
+  std_srvs
+  rzv_yolox
+  rzv_model
+  rzv_model_utils_ros2
+)
+
+install(
+  TARGETS ${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  EXPORT ${PROJECT_NAME}_targets
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 # Create target for soft objects detection
