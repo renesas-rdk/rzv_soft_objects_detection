@@ -11,20 +11,20 @@
             },
             {
               "input_buffers": {
-                "input": 0
+                "images": 0
               },
               "input_order": [
-                "input"
+                "images"
               ],
               "output_buffers": {
-                "_head_Concat_1_output_0_70564_70854": 2,
-                "_head_Concat_2_output_0_70597_70855": 3,
-                "_head_Concat_output_0_70531_70856": 1
+                "_head_Concat_1_output_0_70425_70643": 2,
+                "_head_Concat_2_output_0_70446_70644": 3,
+                "_head_Concat_output_0_70404_70645": 1
               },
               "output_order": [
-                "_head_Concat_output_0_70531_70856",
-                "_head_Concat_1_output_0_70564_70854",
-                "_head_Concat_2_output_0_70597_70855"
+                "_head_Concat_output_0_70404_70645",
+                "_head_Concat_1_output_0_70425_70643",
+                "_head_Concat_2_output_0_70446_70644"
               ]
             }
           ]
@@ -39,7 +39,7 @@
         "alloc_mode": "linux_malloc",
         "bytes_size": 4915200,
         "data_type": "float32",
-        "name": "input",
+        "name": "images",
         "offset": 0,
         "shape": [
           1,
@@ -54,7 +54,7 @@
         "alloc_mode": "linux_malloc",
         "bytes_size": 89600,
         "data_type": "float16",
-        "name": "_head_Concat_output_0_70531_70856",
+        "name": "_head_Concat_output_0_70404_70645",
         "offset": 0,
         "shape": [
           1,
@@ -69,7 +69,7 @@
         "alloc_mode": "linux_malloc",
         "bytes_size": 22400,
         "data_type": "float16",
-        "name": "_head_Concat_1_output_0_70564_70854",
+        "name": "_head_Concat_1_output_0_70425_70643",
         "offset": 0,
         "shape": [
           1,
@@ -84,7 +84,7 @@
         "alloc_mode": "linux_malloc",
         "bytes_size": 5600,
         "data_type": "float16",
-        "name": "_head_Concat_2_output_0_70597_70855",
+        "name": "_head_Concat_2_output_0_70446_70644",
         "offset": 0,
         "shape": [
           1,
@@ -97,21 +97,21 @@
     ],
     "input_buffers": [
       [
-        "input",
+        "images",
         0
       ]
     ],
     "output_buffers": [
       [
-        "_head_Concat_output_0_70531_70856",
+        "_head_Concat_output_0_70404_70645",
         1
       ],
       [
-        "_head_Concat_1_output_0_70564_70854",
+        "_head_Concat_1_output_0_70425_70643",
         2
       ],
       [
-        "_head_Concat_2_output_0_70597_70855",
+        "_head_Concat_2_output_0_70446_70644",
         3
       ]
     ]

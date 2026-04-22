@@ -17,7 +17,7 @@ def generate_launch_description():
 
     model_type_arg = DeclareLaunchArgument(
         'model_type',
-        default_value='yolov8m_obb_soft_objects',
+        default_value='yolox_coco',
         description='Name of the soft objects detection model folder'
     )
     
@@ -35,23 +35,23 @@ def generate_launch_description():
     )
 
     # Create soft objects detection node
-    yolov8_soft_objects_detection_node = Node(
+    yolox_soft_objects_detection_node = Node(
         package='rzv_soft_objects_detection',
-        executable='yolov8_soft_objects_detection',
-        name='yolov8_soft_objects_detection',
+        executable='yolox_soft_objects_detection',
+        name='yolox_soft_objects_detection',
         parameters=[{
             'model_type': LaunchConfiguration('model_type'),
             'processing_queue_size': 1,
-            'confidence_threshold': 0.7,
+            'confidence_threshold': 0.2,
             'iou_threshold': 0.45,
         }],
         remappings=[
             # subscribe to image raw topic
             ('/image_raw', '/image_raw'),
             # publish bounding box topic
-            ('/bounding_box', '/yolov8_soft_objects_detection/bounding_box'),
+            ('/bounding_box', '/yolox_soft_objects_detection/bounding_box'),
             # publish inference timing topic
-            ('/inference_timing', '/yolov8_soft_objects_detection/inference_timing'),
+            ('/inference_timing', '/yolox_soft_objects_detection/inference_timing'),
         ],
         output='screen',
         arguments=['--ros-args', '--log-level', 'INFO']
@@ -69,7 +69,7 @@ def generate_launch_description():
         }],
         remappings=[
             # subscribe to bounding box topic
-            ('/keypoint_poses', '/yolov8_soft_objects_detection/bounding_box'),
+            ('/keypoint_poses', '/yolox_soft_objects_detection/bounding_box'),
             # publish visualization topic
             ('/keypoint_visualization', '/bbox_visualization')
         ],
@@ -84,7 +84,7 @@ def generate_launch_description():
         remappings=[
             # subscribe to inference timing topic
             ('/inference_timing',
-             '/yolov8_soft_objects_detection/inference_timing'),
+             '/yolox_soft_objects_detection/inference_timing'),
             # publish overlay annotations
             ('/inference_timing_visualization', '/inference_timing_visualization'),
         ],
@@ -103,7 +103,7 @@ def generate_launch_description():
         set_tvm_threads,
         model_type_arg,
         camera_node,
-        yolov8_soft_objects_detection_node,
+        yolox_soft_objects_detection_node,
         foxglove_bbox_publisher_node,
         inference_timing_overlay_node,
         foxglove_bridge_launch

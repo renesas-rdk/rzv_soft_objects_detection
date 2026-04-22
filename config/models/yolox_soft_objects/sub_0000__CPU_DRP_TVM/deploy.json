@@ -2,7 +2,7 @@
   "nodes": [
     {
       "op": "null", 
-      "name": "input", 
+      "name": "images", 
       "inputs": []
     }, 
     {
@@ -18,7 +18,7 @@
         "num_inputs": "1", 
         "global_symbol": "tvmgen_default_tvmgen_default_mera_drp_main_0", 
         "Compiler": "mera_drp", 
-        "hash": "4b2f0b7ed6cae3a8"
+        "hash": "4def4a4101f50dd9"
       }, 
       "inputs": [
         [
