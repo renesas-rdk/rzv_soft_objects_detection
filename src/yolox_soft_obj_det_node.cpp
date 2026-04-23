@@ -150,34 +150,19 @@ void YoloXObjectDetection::process_image(const sensor_msgs::msg::Image::SharedPt
 
   try {
     if (msg->encoding == "bgr8") {
-      // Convert BGR to RGB
+      // Convert BGR to YUV422 (yuv422_yuy2)
       cv::Mat bgr_image(
         msg->height, msg->width, CV_8UC3, const_cast<unsigned char *>(msg->data.data()));
-      cv::cvtColor(bgr_image, image, cv::COLOR_BGR2RGB);
-    } else if (msg->encoding == "rgb8") {
-      // Already in RGB format, just create a view (zero-copy) and clone if needed
-      image =
-        cv::Mat(msg->height, msg->width, CV_8UC3, const_cast<unsigned char *>(msg->data.data()));
+      image = rzv_model::Utils::bgr_to_yuv422(bgr_image, rzv_model::YUV422Format::YUYV);
     } else if (msg->encoding == "rgba8") {
-      // Convert RGBA to RGB
+      // Convert RGBA to YUV422 (yuv422_yuy2)
       cv::Mat rgba_image(
         msg->height, msg->width, CV_8UC4, const_cast<unsigned char *>(msg->data.data()));
-      cv::cvtColor(rgba_image, image, cv::COLOR_RGBA2RGB);
-    } else if (msg->encoding == "bgra8") {
-      // Convert BGRA to RGB
-      cv::Mat bgra_image(
-        msg->height, msg->width, CV_8UC4, const_cast<unsigned char *>(msg->data.data()));
-      cv::cvtColor(bgra_image, image, cv::COLOR_BGRA2RGB);
+      image = rzv_model::Utils::rgba_to_yuv422(rgba_image, rzv_model::YUV422Format::YUYV);
     } else if (msg->encoding == "yuv422" || msg->encoding == "yuv422_yuy2") {
-      // Convert YUV422 (YUYV) to RGB
-      cv::Mat yuv_image(
-        msg->height, msg->width, CV_8UC2, const_cast<unsigned char *>(msg->data.data()));
-      cv::cvtColor(yuv_image, image, cv::COLOR_YUV2RGB_YUYV);
-    } else if (msg->encoding == "mono8") {
-      // Convert grayscale to RGB
-      cv::Mat mono_image(
-        msg->height, msg->width, CV_8UC1, const_cast<unsigned char *>(msg->data.data()));
-      cv::cvtColor(mono_image, image, cv::COLOR_GRAY2RGB);
+      // Already in YUV422_YUY2 format, just create a view (zero-copy)
+      image =
+        cv::Mat(msg->height, msg->width, CV_8UC2, const_cast<unsigned char *>(msg->data.data()));
     } else {
       RCLCPP_ERROR(this->get_logger(), "Unsupported image encoding: %s", msg->encoding.c_str());
       return;
