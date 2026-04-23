@@ -17,6 +17,9 @@ models:
       1: coke
   yolox_soft_objects:
     path: "models/yolox_soft_objects"
+    # Network was trained on BGR; hw preprocess outputs BGR (DOUT_RGB_ORDER=1).
+    # Other models default to RGB when this key is omitted.
+    input_order: bgr
     names:
       0: coke
       1: egg

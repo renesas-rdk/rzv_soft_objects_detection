@@ -111,6 +111,7 @@ YoloXObjectDetection::YoloXObjectDetection() : Node("YoloXObjectDetection")
   }
   obj_detect_model_->set_confidence_threshold(confidence_threshold_);
   obj_detect_model_->set_iou_threshold(iou_threshold_);
+  obj_detect_model_->set_bgr_input(object_model.input_order == "bgr");
 
   // Load the model
   if (!obj_detect_model_->load(model_path_)) {
