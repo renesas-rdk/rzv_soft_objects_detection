@@ -17,7 +17,7 @@ def generate_launch_description():
 
     model_type_arg = DeclareLaunchArgument(
         'model_type',
-        default_value='yolox_coco',
+        default_value='yolox_soft_objects',
         description='Name of the soft objects detection model folder'
     )
     
