@@ -42,7 +42,7 @@ def generate_launch_description():
         parameters=[{
             'model_type': LaunchConfiguration('model_type'),
             'processing_queue_size': 1,
-            'confidence_threshold': 0.2,
+            'confidence_threshold': 0.7,
             'iou_threshold': 0.45,
         }],
         remappings=[
