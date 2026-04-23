@@ -76,7 +76,7 @@ This node performs soft objects detection on incoming image streams and publishe
 
 ## Launch Files
 
-### Camera-based Detection
+### Detection with YOLOv8-OBB
 
 ```bash
 ros2 launch rzv_soft_objects_detection camera_soft_objects_detection_yolov8_obb.launch.py
@@ -88,7 +88,19 @@ Launch with a specific model:
 ros2 launch rzv_soft_objects_detection camera_soft_objects_detection_yolov8_obb.launch.py model_type:=yolov8m_obb_soft_objects
 ```
 
-### Static Image Detection
+Launch with static image input:
+
+```bash
+ros2 launch rzv_soft_objects_detection static_soft_objects_detection_yolov8_obb.launch.py
+```
+
+### =Detection with YOLOX
+
+```bash
+ros2 launch rzv_soft_objects_detection camera_soft_objects_detection_yolox.launch.py
+```
+
+Launch with static image input:
 
 ```bash
 ros2 launch rzv_soft_objects_detection static_soft_objects_detection_yolox.launch.py
@@ -102,9 +114,7 @@ ros2 launch rzv_soft_objects_detection static_soft_objects_detection_yolox.launc
 
 ### Static Image Detection with YOLOv8-OBB
 
-```bash
-ros2 launch rzv_soft_objects_detection static_soft_objects_detection_yolov8_obb.launch.py
-```
+
 
 ## Launch File Parameters
 
