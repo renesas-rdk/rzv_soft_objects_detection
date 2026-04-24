@@ -15,13 +15,46 @@ find_package(diagnostic_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(rzv_model REQUIRED)
+find_package(rzv_yolox REQUIRED)
 find_package(rzv_yolov8 REQUIRED)
 find_package(rzv_model_utils_ros2 REQUIRED)
+find_package(rclcpp_components REQUIRED)
 
 # Shared include directories
 set(SHARED_INCLUDE_DIRS
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
+)
+
+# Create target for soft objects detection with YOLOX
+set(TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX yolox_soft_objects_detection)
+add_executable(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  src/yolox_soft_obj_det_node.cpp
+)
+
+target_include_directories(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX} PUBLIC
+  ${SHARED_INCLUDE_DIRS}
+)
+
+ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  ament_index_cpp
+  rclcpp
+  sensor_msgs
+  std_msgs
+  diagnostic_msgs
+  geometry_msgs
+  std_srvs
+  rzv_yolox
+  rzv_model
+  rzv_model_utils_ros2
+)
+
+install(
+  TARGETS ${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
+  EXPORT ${PROJECT_NAME}_targets
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 # Create target for soft objects detection
@@ -38,6 +71,7 @@ target_include_directories(${TARGET_OBJ_DET_SOFT_OBJECTS} PUBLIC
 ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS}
   ament_index_cpp
   rclcpp
+  rclcpp_components
   sensor_msgs
   std_msgs
   diagnostic_msgs
@@ -51,6 +85,39 @@ ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS}
 install(
   TARGETS ${TARGET_OBJ_DET_SOFT_OBJECTS}
   EXPORT ${PROJECT_NAME}_targets
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
+)
+
+# Component library (shared library for composable nodes)
+set(TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT yolov8_soft_objects_detection_component)
+add_library(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT} SHARED
+  src/yolov8_obb_soft_obj_det_node.cpp
+)
+target_compile_definitions(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT} PRIVATE RZV_COMPOSABLE_BUILD)
+target_include_directories(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT} PUBLIC
+  ${SHARED_INCLUDE_DIRS}
+)
+ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT}
+  ament_index_cpp
+  rclcpp
+  rclcpp_components
+  sensor_msgs
+  std_msgs
+  diagnostic_msgs
+  geometry_msgs
+  std_srvs
+  rzv_yolov8
+  rzv_model
+  rzv_model_utils_ros2
+)
+rclcpp_components_register_nodes(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT}
+  "rzv_soft_objects_detection::Yolov8OBBObjectDetection"
+)
+
+install(
+  TARGETS ${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT}
   LIBRARY DESTINATION lib
   ARCHIVE DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}
