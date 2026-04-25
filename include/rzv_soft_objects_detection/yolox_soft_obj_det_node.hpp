@@ -32,7 +32,7 @@ namespace rzv_soft_objects_detection
 class YoloXObjectDetection : public rclcpp::Node
 {
 public:
-  explicit YoloXObjectDetection();
+  explicit YoloXObjectDetection(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
   ~YoloXObjectDetection();
 
 private:

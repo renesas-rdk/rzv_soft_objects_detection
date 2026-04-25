@@ -28,7 +28,8 @@
 namespace rzv_soft_objects_detection
 {
 
-YoloXObjectDetection::YoloXObjectDetection() : Node("YoloXObjectDetection")
+YoloXObjectDetection::YoloXObjectDetection(const rclcpp::NodeOptions & options)
+: Node("YoloXObjectDetection", options)
 {
   RCLCPP_INFO(this->get_logger(), "Node object detection started!");
 
@@ -72,13 +73,13 @@ YoloXObjectDetection::YoloXObjectDetection() : Node("YoloXObjectDetection")
   qos_sensor_data.durability_volatile();  // Or use best_effort() for more aggressive dropping
 
   // Set subscription options with callback group
-  rclcpp::SubscriptionOptions options;
-  options.callback_group = callback_group_;
+  rclcpp::SubscriptionOptions sub_options;
+  sub_options.callback_group = callback_group_;
 
   // Create subscription
   image_subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
     "/image_raw", qos_reliable_stream,
-    std::bind(&YoloXObjectDetection::process_image, this, std::placeholders::_1), options);
+    std::bind(&YoloXObjectDetection::process_image, this, std::placeholders::_1), sub_options);
 
   // Create publisher
   bbox_publisher_ =
@@ -218,6 +219,10 @@ void YoloXObjectDetection::process_image(const sensor_msgs::msg::Image::SharedPt
 
 }  // namespace rzv_soft_objects_detection
 
+#include <rclcpp_components/register_node_macro.hpp>
+RCLCPP_COMPONENTS_REGISTER_NODE(rzv_soft_objects_detection::YoloXObjectDetection)
+
+#ifndef RZV_COMPOSABLE_BUILD
 int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
@@ -238,3 +243,4 @@ int main(int argc, char * argv[])
   rclcpp::shutdown();
   return 0;
 }
+#endif  // RZV_COMPOSABLE_BUILD
