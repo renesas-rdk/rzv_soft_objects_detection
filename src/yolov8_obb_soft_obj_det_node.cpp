@@ -1,6 +1,6 @@
 //***********************************************************************************************************************
 // Copyright (C) 2026 Renesas Electronics Corporation and/or its licensors.
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //***********************************************************************************************************************
 #include "rzv_soft_objects_detection/yolov8_obb_soft_obj_det_node.hpp"
 
