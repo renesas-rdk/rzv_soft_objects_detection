@@ -5,7 +5,7 @@
   <version>1.0.0</version>
   <description>Soft objects detection package for Renesas RZ/V2H RDK</description>
   <maintainer email="cong.nguyen.zn@renesas.com">Cong Nguyen</maintainer>
-  <license>AGPL-3.0</license>
+  <license>AGPL-3.0-only</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
