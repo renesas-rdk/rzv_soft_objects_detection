@@ -21,5 +21,8 @@ models:
     # Other models default to RGB when this key is omitted.
     input_order: bgr
     names:
-      0: egg
+      0: carrot
       1: coke
+      2: egg
+      3: pp_cup
+      4: sponge

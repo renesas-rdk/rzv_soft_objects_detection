@@ -52,47 +52,47 @@
       {
         "alignment": 256,
         "alloc_mode": "linux_malloc",
-        "bytes_size": 89600,
+        "bytes_size": 128000,
         "data_type": "float16",
         "name": "_head_Concat_output_0_70404_70645",
         "offset": 0,
         "shape": [
           1,
-          7,
+          10,
           80,
           80
         ],
-        "size": 44800
+        "size": 64000
       },
       {
         "alignment": 256,
         "alloc_mode": "linux_malloc",
-        "bytes_size": 22400,
+        "bytes_size": 32000,
         "data_type": "float16",
         "name": "_head_Concat_1_output_0_70425_70643",
         "offset": 0,
         "shape": [
           1,
-          7,
+          10,
           40,
           40
         ],
-        "size": 11200
+        "size": 16000
       },
       {
         "alignment": 256,
         "alloc_mode": "linux_malloc",
-        "bytes_size": 5600,
+        "bytes_size": 8000,
         "data_type": "float16",
         "name": "_head_Concat_2_output_0_70446_70644",
         "offset": 0,
         "shape": [
           1,
-          7,
+          10,
           20,
           20
         ],
-        "size": 2800
+        "size": 4000
       }
     ],
     "input_buffers": [
