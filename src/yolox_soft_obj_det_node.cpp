@@ -181,10 +181,10 @@ void YoloXObjectDetection::process_image(const sensor_msgs::msg::Image::SharedPt
     auto result = obj_detect_model_->run<rzv_model::YOLOXDetectionResult>(object_image_input);
 
     if (result) {
-      // Create pose array for all valid detections
-      auto pose_array = std::make_unique<geometry_msgs::msg::PoseArray>();
-      pose_array->header.stamp = this->now();
-      pose_array->header.frame_id = "camera_frame";
+      // Collect all valid object detections as bounding boxes (encoded into a PoseArray)
+      auto bbox_array = std::make_unique<geometry_msgs::msg::PoseArray>();
+      bbox_array->header.stamp = msg->header.stamp;
+      bbox_array->header.frame_id = "camera_frame";
 
       for (const auto & detection : result->detections) {
         if (detection.is_valid) {
@@ -197,9 +197,9 @@ void YoloXObjectDetection::process_image(const sensor_msgs::msg::Image::SharedPt
 
           has_valid_detections = true;
 
-          // Add bounding box to the pose array with class label and confidence
+          // Add this object's bounding box with class label and confidence
           rzv_model::UtilsROS::encode_bounding_box_to_poses(
-            *pose_array, detection.bbox, detection.class_name, detection.class_id,
+            *bbox_array, detection.bbox, detection.class_name, detection.class_id,
             detection.confidence);
         }
       }
@@ -208,7 +208,7 @@ void YoloXObjectDetection::process_image(const sensor_msgs::msg::Image::SharedPt
         RCLCPP_DEBUG(this->get_logger(), "No valid detections; publishing empty bounding box");
       }
 
-      bbox_publisher_->publish(std::move(pose_array));
+      bbox_publisher_->publish(std::move(bbox_array));
 
       // Publish diagnostic timing information
       auto diagnostic_msg = rzv_model::UtilsROS::encode_inference_timing_diagnostic(
