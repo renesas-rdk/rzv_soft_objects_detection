@@ -26,17 +26,6 @@ models:
       2: egg
       3: pp_cup
       4: sponge
-  yolox_soft_objects_exps:
-    path: "models/yolox_soft_objects_exps"
-    # Network was trained on BGR; hw preprocess outputs BGR (DOUT_RGB_ORDER=1).
-    # Other models default to RGB when this key is omitted.
-    input_order: bgr
-    names:
-      0: carrot
-      1: coke
-      2: egg
-      3: pp_cup
-      4: sponge
   yolox_soft_objects_backup:
     path: "models/yolox_soft_objects_backup"
     # Network was trained on BGR; hw preprocess outputs BGR (DOUT_RGB_ORDER=1).
