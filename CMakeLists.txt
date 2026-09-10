@@ -17,7 +17,7 @@ find_package(std_srvs REQUIRED)
 find_package(rzv_model REQUIRED)
 find_package(rzv_yolox REQUIRED)
 find_package(rzv_yolov8 REQUIRED)
-find_package(rzv_model_utils_ros2 REQUIRED)
+find_package(renesas_model_utils_ros2 REQUIRED)
 find_package(rclcpp_components REQUIRED)
 
 # Shared include directories
@@ -47,7 +47,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX}
   std_srvs
   rzv_yolox
   rzv_model
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 install(
@@ -78,7 +78,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX_COMPONENT}
   std_srvs
   rzv_yolox
   rzv_model
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 rclcpp_components_register_nodes(${TARGET_OBJ_DET_SOFT_OBJECTS_YOLOX_COMPONENT}
   "rzv_soft_objects_detection::YoloXObjectDetection"
@@ -113,7 +113,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS}
   std_srvs
   rzv_yolov8
   rzv_model
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 install(
@@ -144,7 +144,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT}
   std_srvs
   rzv_yolov8
   rzv_model
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 rclcpp_components_register_nodes(${TARGET_OBJ_DET_SOFT_OBJECTS_COMPONENT}
   "rzv_soft_objects_detection::Yolov8OBBObjectDetection"

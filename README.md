@@ -211,7 +211,7 @@ ros2 run foxglove_keypoint_publisher foxglove_keypoint_publisher_node --ros-args
 
 - ROS2
 - OpenCV
-- `rzv_model_utils_ros2`
+- `renesas_model_utils_ros2`
 - `rzv_model`
 - `rzv_yolox`
 - `rzv_yolov8`
