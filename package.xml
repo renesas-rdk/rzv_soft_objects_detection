@@ -18,7 +18,6 @@
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
   <depend>rzv_yolox</depend>
-  <depend>rzv_yolov8</depend>
   <depend>rzv_model</depend>
   <depend>renesas_model_utils_ros2</depend>
 

@@ -7,13 +7,11 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, SetEnvironmentVariable
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.launch_description_sources import FrontendLaunchDescriptionSource, PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
-    # Set TVM_NUM_THREADS environment variable to optimize performance
-    set_tvm_threads = SetEnvironmentVariable('TVM_NUM_THREADS', '3')
 
     model_type_arg = DeclareLaunchArgument(
         'model_type',
@@ -100,7 +98,6 @@ def generate_launch_description():
 
     # Create and return launch description
     return LaunchDescription([
-        set_tvm_threads,
         model_type_arg,
         camera_node,
         yolox_soft_objects_detection_node,
